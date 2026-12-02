@@ -1,4 +1,5 @@
-import { NavLink } from 'react-router-dom'
+import { NavLink, useNavigate } from 'react-router-dom'
+import { clearUser } from '../auth/session.js'
 import { TRIAGE_NURSE } from '../data/patients.js'
 import useNow from '../hooks/useNow.js'
 import { currentShift, formatTime } from '../utils/patients.js'
@@ -11,6 +12,11 @@ const NAV_ITEMS = [
 
 export default function Sidebar() {
   const now = useNow()
+  const navigate = useNavigate()
+  const logOut = () => {
+    clearUser()
+    navigate('/login', { replace: true })
+  }
   const date = now.toLocaleDateString('en-PH', {
     weekday: 'long',
     day: 'numeric',
@@ -39,6 +45,9 @@ export default function Sidebar() {
         <p className="sidebar__detail">{date}</p>
         <p className="sidebar__detail">{currentShift(now)}</p>
         {TRIAGE_NURSE && <p className="sidebar__detail">Triage nurse: {TRIAGE_NURSE}</p>}
+        <button type="button" className="text-link" onClick={logOut}>
+          Log out
+        </button>
       </div>
     </div>
   )

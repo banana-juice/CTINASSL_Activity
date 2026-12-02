@@ -1,0 +1,14 @@
+{
+  "name": "banana-juice",
+  "private": true,
+  "description": "TriageHIS: run the Express server and the React client together",
+  "scripts": {
+    "postinstall": "npm install --prefix Server && npm install --prefix Client",
+    "dev": "concurrently -k -n server,client -c blue,green \"npm:server\" \"npm:client\"",
+    "server": "npm run dev --prefix Server",
+    "client": "npm run dev --prefix Client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

@@ -5,10 +5,17 @@ const UserSchema = new mongoose.Schema({
         required: true,
         unique: true
 
-    }, 
+    },
     name:{
         type: String,
         required: true
+    },
+    // Used to sign in on the Staff Portal, e.g. 2024-1210123
+    staffId: {
+        type: String,
+        unique: true,
+        sparse: true,
+        trim: true
     },
     password: {
         type: String,
